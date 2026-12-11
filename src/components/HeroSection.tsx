@@ -67,7 +67,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <figure className="overflow-hidden rounded-2xl border border-[#E3DFD7] bg-[#F2F0EB]">
+            <figure className="bg-transparent border-0">
               {!imageFailed ? (
                 <img
                   src={siteConfig.media.heroIllustrativeImage.src}
@@ -75,17 +75,17 @@ export const HeroSection: React.FC = () => {
                   referrerPolicy="no-referrer"
                   loading="eager"
                   onError={() => setImageFailed(true)}
-                  className="w-full aspect-[4/3] object-cover block"
+                  className="w-full aspect-[4/3] object-contain block bg-transparent"
                 />
               ) : (
-                <div className="w-full aspect-[4/3] flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#F2F0EB] to-[#E6E2D8] text-[#334766]">
+                <div className="w-full aspect-[4/3] flex flex-col items-center justify-center p-8 text-center text-[#334766]">
                   <Wrench className="w-10 h-10 text-[#1D54A6] mb-3" aria-hidden="true" />
                   <p className="text-sm font-medium text-[#0F1F3D]">
                     {siteConfig.business.displayName} — {siteConfig.business.roleSubtitle}
                   </p>
                 </div>
               )}
-              <figcaption className="px-4 py-2.5 text-xs text-[#4A5D7A] bg-white border-t border-[#E6E2D8]">
+              <figcaption className="sr-only">
                 {siteConfig.media.heroIllustrativeImage.caption}
               </figcaption>
             </figure>

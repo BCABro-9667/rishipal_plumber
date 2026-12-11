@@ -5,6 +5,7 @@ export type ServiceIconKey =
   | 'kitchen-drain'
   | 'toilet-flush'
   | 'water-tank'
+  | 'geyser-line'
   | 'more-other';
 
 export interface PlumbingServiceItem {
@@ -16,8 +17,11 @@ export interface PlumbingServiceItem {
   icon: ServiceIconKey;
   /** Toggle to false before publishing if the owner does not offer this work. */
   enabled: boolean;
-  /** Controls whether the service is shown in the 5-card single-row Services grid. */
+  /** Controls whether the service is shown in the Services grid. */
   featuredInRow: boolean;
+  /** Photo revealed when hovering over the service card. */
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface WorkGalleryItem {
@@ -163,9 +167,9 @@ export const siteConfig: SiteConfig = {
   },
   media: {
     heroIllustrativeImage: {
-      src: '/src/assets/images/plumbing_craft_fittings_1796782206947.jpg',
-      alt: 'Chrome tap fitting, brass angle valves, PTFE thread seal tape, and a pipe wrench on a tiled countertop',
-      caption: 'Household plumbing fittings and tools for repairs and installations',
+      src: '/assets/aistudio/Indian_Plumber_Repairing_a_Sink_239769d4.png',
+      alt: 'Plumber repairing a sink pipe connection with a wrench and toolbox',
+      caption: 'Doorstep plumbing repairs, sink drain fixes and pipe installations in Bareilly',
     },
     ownerPortraitUrl: '/assets/aistudio/Restored_man_in_a_light_blue_shirt_97c6c16f.png',
     ownerPortraitAlt: 'Rishipal Kashyap, local plumber in Bareilly',
@@ -265,6 +269,8 @@ export const siteConfig: SiteConfig = {
       icon: 'tap-leak',
       enabled: true,
       featuredInRow: true,
+      imageSrc: '/src/assets/images/work_kitchen_mixer_tap_1796782944394.jpg',
+      imageAlt: 'Wall-mounted chrome kitchen mixer tap installed cleanly on tiled wall',
     },
     {
       id: 'pipe-leakage',
@@ -276,6 +282,8 @@ export const siteConfig: SiteConfig = {
       icon: 'pipe-leak',
       enabled: true,
       featuredInRow: true,
+      imageSrc: '/src/assets/images/plumbing_craft_fittings_1796782206947.jpg',
+      imageAlt: 'Brass angle valves, tap fitting, PTFE thread seal tape, and wrench for pipe leak repair',
     },
     {
       id: 'bathroom-fittings',
@@ -287,6 +295,8 @@ export const siteConfig: SiteConfig = {
       icon: 'bathroom-fitting',
       enabled: true,
       featuredInRow: true,
+      imageSrc: '/src/assets/images/work_bathroom_fittings_1796782945755.jpg',
+      imageAlt: 'Chrome angle valves, health faucet, and braided hoses fitted on bathroom wall tiles',
     },
     {
       id: 'toilet-flush-cistern',
@@ -298,6 +308,8 @@ export const siteConfig: SiteConfig = {
       icon: 'toilet-flush',
       enabled: true,
       featuredInRow: true,
+      imageSrc: '/src/assets/images/work_flush_cistern_1796782944614.jpg',
+      imageAlt: 'Wall-mounted toilet flush cistern with chrome flush lever and inlet hose',
     },
     {
       id: 'kitchen-sink-drain',
@@ -308,7 +320,9 @@ export const siteConfig: SiteConfig = {
         'Water drains slowly from the kitchen sink, backs up into the floor trap, or the waste pipe and coupling beneath the sink are leaking.',
       icon: 'kitchen-drain',
       enabled: true,
-      featuredInRow: false,
+      featuredInRow: true,
+      imageSrc: '/src/assets/images/work_sink_drain_trap_1796782945418.jpg',
+      imageAlt: 'Under-sink PVC bottle trap and drain line assembly installed neatly',
     },
     {
       id: 'water-tank-motor',
@@ -319,7 +333,22 @@ export const siteConfig: SiteConfig = {
         'Leaking overhead tank nipples or ball valves, non-return valve issues, or checking pipe joints and unions connected to a water motor.',
       icon: 'water-tank',
       enabled: true,
-      featuredInRow: false,
+      featuredInRow: true,
+      imageSrc: '/src/assets/images/work_water_tank_pipes_1796782945546.jpg',
+      imageAlt: 'Rooftop overhead water tank CPVC outlet pipes and brass ball valves',
+    },
+    {
+      id: 'geyser-hot-water',
+      slug: 'geyser-and-hot-water-line-fitting',
+      title: 'Geyser & hot water line fitting',
+      shortLabel: 'Geyser & hot water',
+      description:
+        'Installing or checking geyser inlet and outlet pipes, angle stop valves, safety valves, or dripping hot water connections.',
+      icon: 'geyser-line',
+      enabled: true,
+      featuredInRow: true,
+      imageSrc: '/src/assets/images/geyser_hot_water_fitting_1796971278846.jpg',
+      imageAlt: 'Electric bathroom geyser fitted with hot and cold braided hoses and angle valves',
     },
     {
       id: 'other-plumbing-work',
@@ -327,10 +356,12 @@ export const siteConfig: SiteConfig = {
       title: 'More / Other plumbing work',
       shortLabel: 'More / Other',
       description:
-        'Kitchen sink blockages, overhead tank & motor connections, geyser lines, or any other plumbing issue not listed.',
+        'Any other tap, pipe, washbasin, drainage, or fitting issue not listed here — tell Rishipal what needs fixing.',
       icon: 'more-other',
       enabled: true,
       featuredInRow: true,
+      imageSrc: '/src/assets/images/other_plumbing_repair_kit_1796971279048.jpg',
+      imageAlt: 'Plumber toolkit with chrome taps, CPVC elbows, ball valve, PTFE tape, and wrench',
     },
   ],
   reviews: [

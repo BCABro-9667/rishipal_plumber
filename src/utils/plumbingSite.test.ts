@@ -140,18 +140,22 @@ test('My Works filter categories and filtering work accurately', () => {
 });
 
 test('getEnabledServices, getFeaturedServicesRow, and getConfirmedLocalities reflect owner configuration', () => {
-  assert.equal(getEnabledServices(siteConfig).length, 7);
+  assert.equal(getEnabledServices(siteConfig).length, 8);
   const featuredRow = getFeaturedServicesRow(siteConfig);
-  assert.equal(featuredRow.length, 5);
+  assert.equal(featuredRow.length, 8);
   assert.equal(featuredRow[featuredRow.length - 1].id, 'other-plumbing-work');
+  assert.equal(
+    featuredRow.every((service) => Boolean(service.imageSrc && service.imageSrc.trim().length > 0)),
+    true
+  );
   assert.deepEqual(getConfirmedLocalities(siteConfig), []);
 
   const customConfig = cloneConfig();
   customConfig.services[0].enabled = false;
   customConfig.localities.confirmed = ['Civil Lines', ' ', 'Rajendra Nagar'];
 
-  assert.equal(getEnabledServices(customConfig).length, 6);
-  assert.equal(getFeaturedServicesRow(customConfig).length, 4);
+  assert.equal(getEnabledServices(customConfig).length, 7);
+  assert.equal(getFeaturedServicesRow(customConfig).length, 7);
   assert.deepEqual(getConfirmedLocalities(customConfig), [
     'Civil Lines',
     'Rajendra Nagar',

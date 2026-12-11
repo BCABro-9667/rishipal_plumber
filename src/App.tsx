@@ -10,6 +10,7 @@ import {
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
+import { ServiceCtaBanner } from './components/ServiceCtaBanner';
 import { MyWorksSection } from './components/MyWorksSection';
 import { AboutSection } from './components/AboutSection';
 import { ReviewsSection } from './components/ReviewsSection';
@@ -103,6 +104,7 @@ export default function App() {
           services={featuredServicesRow}
           onSelectService={handleSelectService}
         />
+        <ServiceCtaBanner />
         <MyWorksSection
           works={siteConfig.media.completedWorkGallery}
           onEnquireWork={handleSelectService}

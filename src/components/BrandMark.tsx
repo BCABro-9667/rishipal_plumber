@@ -21,7 +21,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         }
       >
         <img
-          src="/assets/aistudio/logo_6be98e73.png"
+          src="/assets/aistudio/logo.png"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-contain block"
