@@ -167,7 +167,7 @@ export const siteConfig: SiteConfig = {
   },
   media: {
     heroIllustrativeImage: {
-      src: '/assets/aistudio/Indian_Plumber_Repairing_a_Sink_239769d4.png',
+      src: '/assets/aistudio/Indian_Plumber_Repairing_a_Sink_239769d4.png_457af776.png',
       alt: 'Plumber repairing a sink pipe connection with a wrench and toolbox',
       caption: 'Doorstep plumbing repairs, sink drain fixes and pipe installations in Bareilly',
     },

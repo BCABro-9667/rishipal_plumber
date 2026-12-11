@@ -12,8 +12,8 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
   return (
     <footer className="bg-[#0F1F3D] text-slate-200 pt-12 pb-24 md:pb-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
-          <div className="md:col-span-5">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-12 gap-x-6 gap-y-8 md:gap-8 pb-10 border-b border-slate-800">
+          <div className="col-span-2 md:col-span-5">
             <BrandMark
               name={siteConfig.business.displayName}
               subtitle={siteConfig.business.roleSubtitle}
@@ -25,11 +25,11 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="col-span-1 md:col-span-3 text-left">
             <h2 className="font-display text-sm font-semibold text-white">
               Quick links
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <ul className="mt-3 space-y-2 text-[13px] sm:text-sm text-slate-300">
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
                   Services
@@ -63,11 +63,11 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="col-span-1 md:col-span-4 text-right md:text-left">
             <h2 className="font-display text-sm font-semibold text-white">
               Direct contact
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+            <ul className="mt-3 space-y-2 text-[13px] sm:text-sm text-slate-300">
               <li>
                 <a
                   href={siteConfig.business.phoneHref}
@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
               <li>
                 <a
                   href={siteConfig.business.emailHref}
-                  className="hover:text-white transition-colors break-all"
+                  className="hover:text-white transition-colors text-xs sm:text-sm whitespace-nowrap md:whitespace-normal md:break-all"
                 >
                   {siteConfig.business.email}
                 </a>
@@ -100,7 +100,11 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
 
             {socialLinks.length > 0 && (
               <div className="mt-5">
-                <SocialIcons links={socialLinks} variant="dark" />
+                <SocialIcons
+                  links={socialLinks}
+                  variant="dark"
+                  className="justify-end md:justify-start"
+                />
               </div>
             )}
           </div>

@@ -11,7 +11,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ faqs }) => {
 
   return (
     <section id="faqs" className="scroll-mt-20 py-14 sm:py-16 border-b border-[#E6E2D8] bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1F3D]">
           Frequently asked questions
         </h2>

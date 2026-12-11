@@ -5,6 +5,7 @@ import type { ActiveSocialLink, SocialPlatformKey } from '../utils/plumbingSite'
 interface SocialIconsProps {
   links: ActiveSocialLink[];
   variant?: 'light' | 'dark';
+  className?: string;
 }
 
 export const WhatsAppIcon: React.FC<{ className?: string }> = ({
@@ -118,6 +119,7 @@ function renderPlatformIcon(key: SocialPlatformKey): React.ReactNode {
 export const SocialIcons: React.FC<SocialIconsProps> = ({
   links,
   variant = 'light',
+  className = '',
 }) => {
   if (links.length === 0) return null;
 
@@ -127,7 +129,7 @@ export const SocialIcons: React.FC<SocialIconsProps> = ({
       : 'inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[50px] border border-[#DCD7CD] bg-white text-[#0F1F3D] hover:border-[#1D54A6] hover:text-[#1D54A6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]';
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className={`flex flex-wrap items-center gap-2.5 ${className}`.trim()}>
       {links.map((item) => (
         <a
           key={item.key}
