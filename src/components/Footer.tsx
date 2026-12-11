@@ -1,6 +1,7 @@
 import React from 'react';
 import { siteConfig } from '../config/siteConfig';
 import type { ActiveSocialLink } from '../utils/plumbingSite';
+import { trackCallClick, trackWhatsAppClick } from '../utils/analytics';
 import { BrandMark } from './BrandMark';
 import { SocialIcons } from './SocialIcons';
 
@@ -71,6 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
               <li>
                 <a
                   href={siteConfig.business.phoneHref}
+                  onClick={() => trackCallClick('footer')}
                   className="hover:text-white transition-colors tabular-nums"
                 >
                   {siteConfig.business.mobileDisplay}
@@ -90,6 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ socialLinks }) => {
                     href={siteConfig.whatsapp.directLink}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick('footer')}
                     className="hover:text-white transition-colors"
                   >
                     WhatsApp enquiry

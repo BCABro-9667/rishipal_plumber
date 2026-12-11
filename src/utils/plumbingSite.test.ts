@@ -11,8 +11,10 @@ import {
   getEnabledServices,
   getFeaturedServicesRow,
   getNextSlideIndex,
+  getOptimizedWorkImageVariants,
   getWorkFilterCategories,
   hasValidationErrors,
+  isConfirmedProfileUrl,
   isValidExternalUrl,
   validateEnquiryForm,
 } from './plumbingSite';
@@ -162,26 +164,67 @@ test('getEnabledServices, getFeaturedServicesRow, and getConfirmedLocalities ref
   ]);
 });
 
-test('buildPlumberJsonLd outputs Plumber schema and omits unconfirmed optional fields', () => {
+test('buildPlumberJsonLd outputs Schema.org @graph with WebSite, Plumber, OfferCatalog, FAQPage and omits unconfirmed fields', () => {
   const baseLd = buildPlumberJsonLd(siteConfig);
-  assert.equal(baseLd['@type'], 'Plumber');
-  assert.equal(baseLd.name, 'Rishipal Kashyap');
-  assert.equal(baseLd.telephone, '+918171763253');
-  assert.equal(baseLd.email, 'rishipal.plumber@gmail.com');
-  assert.equal('address' in baseLd, false);
-  assert.equal('openingHours' in baseLd, false);
-  assert.ok(Array.isArray(baseLd.sameAs));
+  const graph = baseLd['@graph'] as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(graph));
+
+  const plumber = graph.find((node) => node['@type'] === 'Plumber');
+  const website = graph.find((node) => node['@type'] === 'WebSite');
+  const faqPage = graph.find((node) => node['@type'] === 'FAQPage');
+
+  assert.ok(plumber);
+  assert.ok(website);
+  assert.ok(faqPage);
+  assert.equal(plumber['@id'], 'https://rishipalkashyap.in/#plumber');
+  assert.equal(plumber.name, 'Rishipal Kashyap');
+  assert.equal(plumber.telephone, '+918171763253');
+  assert.equal(plumber.email, 'rishipal.plumber@gmail.com');
+  assert.equal('address' in plumber, false);
+  assert.equal('openingHours' in plumber, false);
+  assert.equal('aggregateRating' in plumber, false);
+  // Placeholder root social URLs should NOT be emitted in JSON-LD sameAs
+  assert.equal('sameAs' in plumber, false);
+
+  const catalog = plumber.hasOfferCatalog as { itemListElement: unknown[] };
+  assert.equal(catalog.itemListElement.length, 8);
+  const faqEntities = faqPage.mainEntity as unknown[];
+  assert.equal(faqEntities.length, siteConfig.faqs.length);
 
   const populatedConfig = cloneConfig();
   populatedConfig.localities.confirmed = ['Civil Lines', 'DD Puram'];
   populatedConfig.business.streetAddress = 'Shop 4, Station Road';
   populatedConfig.business.postalCode = '243001';
   populatedConfig.business.openingHours = ['Mo-Su 08:00-20:00'];
+  populatedConfig.socialProfiles.instagram = 'https://www.instagram.com/rishipal.bareilly/';
 
   const richLd = buildPlumberJsonLd(populatedConfig);
-  assert.ok(Array.isArray(richLd.areaServed));
-  assert.ok(richLd.address);
-  assert.ok(richLd.openingHours);
+  const richGraph = richLd['@graph'] as Array<Record<string, unknown>>;
+  const richPlumber = richGraph.find((node) => node['@type'] === 'Plumber')!;
+  assert.ok(Array.isArray(richPlumber.areaServed));
+  assert.ok(richPlumber.address);
+  assert.ok(richPlumber.openingHours);
+  assert.deepEqual(richPlumber.sameAs, ['https://www.instagram.com/rishipal.bareilly/']);
+});
+
+test('isConfirmedProfileUrl filters out root social homepages and generic city map links', () => {
+  assert.equal(isConfirmedProfileUrl('https://www.instagram.com/'), false);
+  assert.equal(isConfirmedProfileUrl('https://www.facebook.com/'), false);
+  assert.equal(isConfirmedProfileUrl('https://www.google.com/maps/place/Bareilly,+Uttar+Pradesh/'), false);
+  assert.equal(isConfirmedProfileUrl('https://www.instagram.com/rishipalkashyap.plumber/'), true);
+  assert.equal(isConfirmedProfileUrl('https://maps.google.com/?cid=123456'), true);
+});
+
+test('getOptimizedWorkImageVariants maps /src/assets/images JPGs to WebP srcset variants', () => {
+  const variants = getOptimizedWorkImageVariants(
+    '/src/assets/images/work_kitchen_mixer_tap_1796782944394.jpg'
+  );
+  assert.ok(variants);
+  assert.equal(
+    variants.webp480,
+    '/assets/optimized/works/work_kitchen_mixer_tap_1796782944394-480w.webp'
+  );
+  assert.equal(getOptimizedWorkImageVariants('/assets/aistudio/logo.png'), null);
 });
 
 test('getNextSlideIndex wraps cleanly forwards and backwards', () => {

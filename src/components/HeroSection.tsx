@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, Wrench } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { trackCallClick } from '../utils/analytics';
 import { WhatsAppIcon } from './SocialIcons';
 
 export const HeroSection: React.FC = () => {
@@ -30,6 +31,7 @@ export const HeroSection: React.FC = () => {
             <div className="mt-5">
               <a
                 href={siteConfig.business.phoneHref}
+                onClick={() => trackCallClick('hero_number')}
                 className="inline-flex items-center gap-2 text-lg font-semibold text-[#0F1F3D] hover:text-[#1D54A6] transition-colors tabular-nums focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D54A6] rounded-sm"
               >
                 <Phone className="w-4 h-4 text-[#1D54A6]" aria-hidden="true" />
@@ -40,6 +42,7 @@ export const HeroSection: React.FC = () => {
             <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href={siteConfig.business.phoneHref}
+                onClick={() => trackCallClick('hero_primary')}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[50px] bg-[#1D54A6] text-white text-base font-semibold whitespace-nowrap shrink-0 hover:bg-[#174488] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -69,14 +72,25 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-6">
             <figure className="bg-transparent border-0">
               {!imageFailed ? (
-                <img
-                  src={siteConfig.media.heroIllustrativeImage.src}
-                  alt={siteConfig.media.heroIllustrativeImage.alt}
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                  onError={() => setImageFailed(true)}
-                  className="w-full aspect-[4/3] object-contain block bg-transparent"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/assets/optimized/hero-plumber-640w.webp 640w, /assets/optimized/hero-plumber-960w.webp 960w, /assets/optimized/hero-plumber-1280w.webp 1280w"
+                    sizes="(min-width: 1024px) 540px, (min-width: 640px) 600px, 92vw"
+                  />
+                  <img
+                    src="/assets/optimized/hero-plumber-960w.png"
+                    alt={siteConfig.media.heroIllustrativeImage.alt}
+                    width={960}
+                    height={720}
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
+                    onError={() => setImageFailed(true)}
+                    className="w-full h-auto aspect-[4/3] object-contain block bg-transparent"
+                  />
+                </picture>
               ) : (
                 <div className="w-full aspect-[4/3] flex flex-col items-center justify-center p-8 text-center text-[#334766]">
                   <Wrench className="w-10 h-10 text-[#1D54A6] mb-3" aria-hidden="true" />

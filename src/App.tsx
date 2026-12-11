@@ -7,6 +7,7 @@ import {
   getEnabledServices,
   getFeaturedServicesRow,
 } from './utils/plumbingSite';
+import { initAnalytics } from './utils/analytics';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -45,6 +46,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    initAnalytics();
+
     document.title = siteConfig.seo.title;
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -57,6 +60,11 @@ export default function App() {
     const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (ogUrl) {
       ogUrl.content = configuredUrl;
+    }
+
+    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (robotsMeta && window.location.hostname.endsWith('.run.app')) {
+      robotsMeta.content = 'noindex, nofollow';
     }
 
     const jsonLdScript = document.getElementById('plumber-jsonld');

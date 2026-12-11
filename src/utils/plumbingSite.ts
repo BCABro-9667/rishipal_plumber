@@ -54,6 +54,60 @@ export function isValidExternalUrl(value: string | undefined | null): boolean {
   }
 }
 
+export function isConfirmedProfileUrl(value: string | undefined | null): boolean {
+  if (!isValidExternalUrl(value)) return false;
+  try {
+    const parsed = new URL(value!.trim());
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    const path = parsed.pathname.replace(/\/+$/, '');
+    const socialRootHosts = new Set([
+      'instagram.com',
+      'facebook.com',
+      'youtube.com',
+      'linkedin.com',
+      'x.com',
+      'twitter.com',
+    ]);
+    if (socialRootHosts.has(host) && path === '' && !parsed.search) {
+      return false;
+    }
+    if (
+      (host === 'google.com' || host.endsWith('.google.com')) &&
+      path.startsWith('/maps/place/Bareilly') &&
+      !parsed.searchParams.get('cid')
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export interface OptimizedWorkImageVariants {
+  webp480: string;
+  webp840: string;
+  srcSet: string;
+  fallback: string;
+}
+
+export function getOptimizedWorkImageVariants(
+  src: string | undefined | null
+): OptimizedWorkImageVariants | null {
+  if (!src) return null;
+  const match = /^\/src\/assets\/images\/([^/]+)\.jpg$/i.exec(src.trim());
+  if (!match) return null;
+  const baseName = match[1];
+  const webp480 = `/assets/optimized/works/${baseName}-480w.webp`;
+  const webp840 = `/assets/optimized/works/${baseName}-840w.webp`;
+  return {
+    webp480,
+    webp840,
+    srcSet: `${webp480} 480w, ${webp840} 840w`,
+    fallback: src,
+  };
+}
+
 export function getEnabledServices(config: SiteConfig): PlumbingServiceItem[] {
   return config.services.filter((service) => service.enabled);
 }
@@ -253,9 +307,17 @@ export function getActiveSocialLinks(config: SiteConfig): ActiveSocialLink[] {
 }
 
 export function buildPlumberJsonLd(config: SiteConfig): Record<string, unknown> {
+  const baseUrl = isValidExternalUrl(config.productionDomain)
+    ? config.productionDomain.replace(/\/+$/, '') + '/'
+    : 'https://rishipalkashyap.in/';
+
+  const plumberId = `${baseUrl}#plumber`;
+  const websiteId = `${baseUrl}#website`;
+  const faqId = `${baseUrl}#faq`;
+
   const confirmedLocalities = getConfirmedLocalities(config);
-  const sameAs = getActiveSocialLinks(config)
-    .filter((item) => item.key !== 'whatsapp')
+  const verifiedSameAs = getActiveSocialLinks(config)
+    .filter((item) => item.key !== 'whatsapp' && isConfirmedProfileUrl(item.href))
     .map((item) => item.href);
 
   const areaServed: Array<Record<string, unknown>> = [
@@ -273,26 +335,53 @@ export function buildPlumberJsonLd(config: SiteConfig): Record<string, unknown> 
     })),
   ];
 
-  const jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
+  const enabledServices = getEnabledServices(config);
+  const offerCatalogItems = enabledServices.map((service) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      '@id': `${baseUrl}#service-${service.slug}`,
+      name: service.title,
+      description: service.description,
+      serviceType: service.shortLabel,
+      areaServed: {
+        '@type': 'City',
+        name: config.business.city,
+      },
+    },
+  }));
+
+  const plumberNode: Record<string, unknown> = {
     '@type': 'Plumber',
+    '@id': plumberId,
     name: config.business.displayName,
-    description: config.business.description,
+    description: config.seo.description || config.business.description,
+    url: baseUrl,
     telephone: config.business.telephoneE164,
     email: config.business.email,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}assets/aistudio/logo.png`,
+    },
+    image: `${baseUrl}assets/optimized/og-bareilly-plumber.jpg`,
+    knowsLanguage: ['en', 'hi'],
     areaServed: areaServed.length === 1 ? areaServed[0] : areaServed,
   };
 
-  if (isValidExternalUrl(config.productionDomain)) {
-    jsonLd.url = config.productionDomain.replace(/\/+$/, '') + '/';
+  if (offerCatalogItems.length > 0) {
+    plumberNode.hasOfferCatalog = {
+      '@type': 'OfferCatalog',
+      name: 'Plumbing Services in Bareilly',
+      itemListElement: offerCatalogItems,
+    };
   }
 
-  if (sameAs.length > 0) {
-    jsonLd.sameAs = sameAs;
+  if (verifiedSameAs.length > 0) {
+    plumberNode.sameAs = verifiedSameAs;
   }
 
   if (config.business.streetAddress.trim() || config.business.postalCode.trim()) {
-    jsonLd.address = {
+    plumberNode.address = {
       '@type': 'PostalAddress',
       ...(config.business.streetAddress.trim()
         ? { streetAddress: config.business.streetAddress.trim() }
@@ -307,8 +396,40 @@ export function buildPlumberJsonLd(config: SiteConfig): Record<string, unknown> 
   }
 
   if (config.business.openingHours.length > 0) {
-    jsonLd.openingHours = config.business.openingHours;
+    plumberNode.openingHours = config.business.openingHours;
   }
 
-  return jsonLd;
+  const graph: Array<Record<string, unknown>> = [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: baseUrl,
+      name: config.business.displayName,
+      description: config.seo.description,
+      inLanguage: ['en-IN', 'hi-IN'],
+      publisher: { '@id': plumberId },
+    },
+    plumberNode,
+  ];
+
+  if (config.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': faqId,
+      url: `${baseUrl}#faqs`,
+      mainEntity: config.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
 }

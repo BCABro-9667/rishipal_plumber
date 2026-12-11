@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { trackCallClick } from '../utils/analytics';
 
 interface ServiceAreaSectionProps {
   confirmedLocalities: string[];
@@ -74,6 +75,7 @@ export const ServiceAreaSection: React.FC<ServiceAreaSectionProps> = ({
               </a>
               <a
                 href={siteConfig.business.phoneHref}
+                onClick={() => trackCallClick('service_area')}
                 className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-[50px] bg-[#1D54A6] text-white text-sm font-semibold hover:bg-[#174488] transition-colors whitespace-nowrap"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />

@@ -16,6 +16,12 @@ import {
   type ActiveSocialLink,
   type EnquiryFormErrors,
 } from '../utils/plumbingSite';
+import {
+  createLeadSignature,
+  LeadConversionTracker,
+  trackCallClick,
+  trackWhatsAppClick,
+} from '../utils/analytics';
 import { SocialIcons, WhatsAppIcon } from './SocialIcons';
 
 interface ContactSectionProps {
@@ -45,6 +51,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [copied, setCopied] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const leadTrackerRef = useRef<LeadConversionTracker | null>(null);
+  if (!leadTrackerRef.current) {
+    leadTrackerRef.current = new LeadConversionTracker();
+  }
 
   useEffect(() => {
     if (selectionNonce > 0 && nameInputRef.current) {
@@ -94,6 +104,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     });
     setCopied(false);
 
+    // Track generate_lead once per confirmed valid enquiry submission without PII
+    const leadSignature = createLeadSignature({
+      serviceId: selectedServiceId,
+      name,
+      locality,
+      description,
+    });
+    leadTrackerRef.current?.trackOnce(leadSignature, {
+      method: whatsappHref ? 'whatsapp' : 'email',
+      serviceId: activeService ? activeService.id : selectedServiceId,
+    });
+
     // Open target cleanly using an anchor element without calling window.open
     const anchor = document.createElement('a');
     anchor.href = targetHref;
@@ -130,6 +152,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <div className="mt-6 space-y-3">
               <a
                 href={siteConfig.business.phoneHref}
+                onClick={() => trackCallClick('contact_card')}
                 className="flex items-center gap-3 p-4 rounded-xl border border-[#E3DFD7] bg-white hover:border-[#1D54A6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
               >
                 <span className="w-10 h-10 rounded-full bg-[#F2F5FA] flex items-center justify-center shrink-0">
@@ -150,6 +173,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   href={siteConfig.whatsapp.directLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick('contact_card')}
                   className="flex items-center gap-3 p-4 rounded-xl border border-[#E3DFD7] bg-white hover:border-[#1D54A6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
                 >
                   <span className="w-10 h-10 rounded-full bg-[#F2F5FA] flex items-center justify-center shrink-0">
@@ -396,6 +420,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       href={preparedDraft.href}
                       target={preparedDraft.isWhatsApp ? '_blank' : undefined}
                       rel={preparedDraft.isWhatsApp ? 'noopener noreferrer' : undefined}
+                      onClick={() => {
+                        if (preparedDraft.isWhatsApp) {
+                          trackWhatsAppClick('contact_draft_followup');
+                        }
+                      }}
                       className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-[50px] bg-[#1D54A6] text-white text-sm font-semibold hover:bg-[#174488] transition-colors"
                     >
                       <span>

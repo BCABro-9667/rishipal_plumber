@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { trackCallClick } from '../utils/analytics';
 import { BrandMark } from './BrandMark';
 
 const NAV_ITEMS = [
@@ -58,6 +59,7 @@ export const Header: React.FC = () => {
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={siteConfig.business.phoneHref}
+            onClick={() => trackCallClick('header')}
             className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-[50px] bg-[#1D54A6] text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-[#174488] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
           >
             <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -99,7 +101,10 @@ export const Header: React.FC = () => {
             ))}
             <a
               href={siteConfig.business.phoneHref}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => {
+                trackCallClick('header_mobile');
+                setMobileMenuOpen(false);
+              }}
               className="mt-2 min-h-[44px] px-5 inline-flex items-center justify-center gap-2 rounded-[50px] bg-[#1D54A6] text-white text-sm font-semibold hover:bg-[#174488] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
             >
               <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />

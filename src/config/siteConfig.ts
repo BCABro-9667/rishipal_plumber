@@ -137,7 +137,7 @@ export const siteConfig: SiteConfig = {
   seo: {
     title: 'Plumber in Bareilly | Rishipal Kashyap',
     description:
-      'Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs and bathroom fittings. Call +91 81717 63253 to discuss your plumbing issue.',
+      'Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp.',
     ogLocale: 'en_IN',
   },
   business: {

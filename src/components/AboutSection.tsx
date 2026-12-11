@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, User } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { trackCallClick } from '../utils/analytics';
 
 export const AboutSection: React.FC = () => {
   const { ownerPortraitUrl, ownerPortraitAlt } = siteConfig.media;
@@ -16,14 +17,24 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5">
             <figure className="overflow-hidden rounded-2xl border border-[#E3DFD7] bg-[#F2F5FA]">
               {ownerPortraitUrl && !portraitFailed ? (
-                <img
-                  src={ownerPortraitUrl}
-                  alt={ownerPortraitAlt}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  onError={() => setPortraitFailed(true)}
-                  className="w-full max-h-[430px] pt-5 px-4 object-contain object-bottom block mx-auto"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/assets/optimized/owner-portrait-480w.webp 480w, /assets/optimized/owner-portrait-800w.webp 800w"
+                    sizes="(min-width: 1024px) 440px, 90vw"
+                  />
+                  <img
+                    src={ownerPortraitUrl}
+                    alt={ownerPortraitAlt}
+                    width={480}
+                    height={499}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setPortraitFailed(true)}
+                    className="w-full max-h-[430px] pt-5 px-4 object-contain object-bottom block mx-auto"
+                  />
+                </picture>
               ) : (
                 <div className="w-full aspect-[4/3] flex flex-col items-center justify-center p-8 text-center bg-[#F2F0EB] text-[#334766]">
                   <User className="w-10 h-10 text-[#1D54A6] mb-2" aria-hidden="true" />
@@ -58,6 +69,7 @@ export const AboutSection: React.FC = () => {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={siteConfig.business.phoneHref}
+                onClick={() => trackCallClick('about')}
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[50px] bg-[#1D54A6] text-white text-sm font-semibold hover:bg-[#174488] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />

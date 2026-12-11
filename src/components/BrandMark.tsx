@@ -20,12 +20,18 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
             : 'inline-flex items-center justify-center w-9 h-9 shrink-0'
         }
       >
-        <img
-          src="/assets/aistudio/logo.png"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-contain block"
-        />
+        <picture>
+          <source srcSet="/assets/optimized/logo-128w.webp" type="image/webp" />
+          <img
+            src="/assets/aistudio/logo.png"
+            alt=""
+            aria-hidden="true"
+            width={40}
+            height={37}
+            decoding="async"
+            className="w-full h-full object-contain block"
+          />
+        </picture>
       </span>
       <span className="flex flex-col leading-none">
         <span

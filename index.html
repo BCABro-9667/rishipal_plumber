@@ -6,12 +6,24 @@
     <title>Plumber in Bareilly | Rishipal Kashyap</title>
     <meta
       name="description"
-      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs and bathroom fittings. Call +91 81717 63253 to discuss your plumbing issue."
+      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp."
     />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#021641" />
     <link rel="canonical" href="https://rishipalkashyap.in/" />
     <link rel="icon" type="image/png" href="/assets/aistudio/logo.png" />
     <link rel="apple-touch-icon" href="/assets/aistudio/logo.png" />
+
+    <!-- Prioritize Hero LCP illustration -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/optimized/hero-plumber-960w.webp"
+      imagesrcset="/assets/optimized/hero-plumber-640w.webp 640w, /assets/optimized/hero-plumber-960w.webp 960w, /assets/optimized/hero-plumber-1280w.webp 1280w"
+      imagesizes="(min-width: 1024px) 540px, (min-width: 640px) 600px, 92vw"
+      fetchpriority="high"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -20,16 +32,35 @@
     <meta property="og:title" content="Plumber in Bareilly | Rishipal Kashyap" />
     <meta
       property="og:description"
-      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs and bathroom fittings. Call +91 81717 63253 to discuss your plumbing issue."
+      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp."
     />
     <meta property="og:url" content="https://rishipalkashyap.in/" />
+    <meta
+      property="og:image"
+      content="https://rishipalkashyap.in/assets/optimized/og-bareilly-plumber.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Rishipal Kashyap fitting a chrome wall mixer tap in Bareilly"
+    />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Plumber in Bareilly | Rishipal Kashyap" />
     <meta
       name="twitter:description"
-      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs and bathroom fittings. Call +91 81717 63253 to discuss your plumbing issue."
+      content="Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp."
+    />
+    <meta
+      name="twitter:image"
+      content="https://rishipalkashyap.in/assets/optimized/og-bareilly-plumber.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Rishipal Kashyap fitting a chrome wall mixer tap in Bareilly"
     />
 
     <!-- Typography: Poppins (Headings), Plus Jakarta Sans (Body), Noto Sans Devanagari (Hindi) -->
@@ -45,10 +76,13 @@
       {
         "@context": "https://schema.org",
         "@type": "Plumber",
+        "@id": "https://rishipalkashyap.in/#plumber",
         "name": "Rishipal Kashyap",
-        "description": "Local plumber in Bareilly, Uttar Pradesh",
+        "description": "Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp.",
+        "url": "https://rishipalkashyap.in/",
         "telephone": "+918171763253",
         "email": "rishipal.plumber@gmail.com",
+        "image": "https://rishipalkashyap.in/assets/optimized/og-bareilly-plumber.jpg",
         "areaServed": {
           "@type": "City",
           "name": "Bareilly",
@@ -61,7 +95,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, MapPin, Wrench, X } from 'lucide-react';
 import type { WorkGalleryItem } from '../config/siteConfig';
 import {
   filterWorksByCategory,
+  getOptimizedWorkImageVariants,
   getWorkFilterCategories,
 } from '../utils/plumbingSite';
 
@@ -77,7 +78,7 @@ export const MyWorksSection: React.FC<MyWorksSectionProps> = ({
             My Works
           </h2>
           <p className="mt-2.5 text-base text-[#334766] leading-relaxed">
-            Filter by plumbing work and tap any photo to view full details.
+            Completed tap, pipe, bathroom fitting, and overhead tank repairs in Bareilly — filter by service and tap any photo to view full details.
           </p>
         </div>
 
@@ -112,23 +113,38 @@ export const MyWorksSection: React.FC<MyWorksSectionProps> = ({
           data-testid="my-works-grid"
           className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
         >
-          {filteredWorks.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedWorkId(item.id)}
-              aria-label={`View details for ${item.title}`}
-              className="group block w-full overflow-hidden rounded-xl border border-[#E3DFD7] bg-[#F2F0EB] text-left cursor-pointer hover:border-[#1D54A6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
-            >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="w-full aspect-[4/3] object-cover block transition-transform duration-200 group-hover:scale-[1.02]"
-              />
-            </button>
-          ))}
+          {filteredWorks.map((item) => {
+            const variants = getOptimizedWorkImageVariants(item.src);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedWorkId(item.id)}
+                aria-label={`View details for ${item.title}`}
+                className="group block w-full overflow-hidden rounded-xl border border-[#E3DFD7] bg-[#F2F0EB] text-left cursor-pointer hover:border-[#1D54A6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
+              >
+                <picture>
+                  {variants && (
+                    <source
+                      type="image/webp"
+                      srcSet={variants.srcSet}
+                      sizes="(min-width: 1024px) 360px, (min-width: 640px) 46vw, 92vw"
+                    />
+                  )}
+                  <img
+                    src={variants?.webp480 ?? item.src}
+                    alt={item.alt}
+                    width={480}
+                    height={358}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto aspect-[4/3] object-cover block transition-transform duration-200 group-hover:scale-[1.02]"
+                  />
+                </picture>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -161,12 +177,26 @@ export const MyWorksSection: React.FC<MyWorksSectionProps> = ({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6 items-start">
               <div className="lg:col-span-7 overflow-hidden rounded-xl border border-[#E3DFD7] bg-[#F2F0EB]">
-                <img
-                  src={selectedWork.src}
-                  alt={selectedWork.alt}
-                  referrerPolicy="no-referrer"
-                  className="w-full aspect-[4/3] object-cover block"
-                />
+                <picture>
+                  {(() => {
+                    const modalVariants = getOptimizedWorkImageVariants(selectedWork.src);
+                    return modalVariants ? (
+                      <source
+                        type="image/webp"
+                        srcSet={modalVariants.webp840}
+                      />
+                    ) : null;
+                  })()}
+                  <img
+                    src={selectedWork.src}
+                    alt={selectedWork.alt}
+                    width={840}
+                    height={627}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-auto aspect-[4/3] object-cover block"
+                  />
+                </picture>
               </div>
 
               <div className="lg:col-span-5 flex flex-col justify-between space-y-5">

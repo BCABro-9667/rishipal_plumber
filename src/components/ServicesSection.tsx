@@ -11,6 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { PlumbingServiceItem, ServiceIconKey } from '../config/siteConfig';
+import { getOptimizedWorkImageVariants } from '../utils/plumbingSite';
 
 interface ServicesSectionProps {
   services: PlumbingServiceItem[];
@@ -44,6 +45,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectService,
 }) => {
   const [failedImages, setFailedImages] = React.useState<Record<string, boolean>>({});
+  const [activatedHoverImages, setActivatedHoverImages] = React.useState<
+    Record<string, boolean>
+  >({});
+
+  const activateHoverImage = (serviceId: string) => {
+    setActivatedHoverImages((prev) =>
+      prev[serviceId] ? prev : { ...prev, [serviceId]: true }
+    );
+  };
 
   return (
     <section id="services" className="scroll-mt-20 py-14 sm:py-16 border-b border-[#E6E2D8]">
@@ -53,7 +63,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             What do you need fixed?
           </h2>
           <p className="mt-2.5 text-base text-[#334766] leading-relaxed">
-            Select the plumbing issue that matches your problem to pre-fill the enquiry form below.
+            Tap repair, pipe leakage, bathroom fitting, cistern, tank, and geyser work in Bareilly — select your issue to pre-fill the enquiry form below.
           </p>
         </div>
 
@@ -61,11 +71,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           {services.map((service) => {
             const isOther = service.id === 'other-plumbing-work';
             const showHoverImage = Boolean(service.imageSrc && !failedImages[service.id]);
+            const shouldMountHoverImg = Boolean(
+              showHoverImage && activatedHoverImages[service.id]
+            );
+            const variants = getOptimizedWorkImageVariants(service.imageSrc);
 
             return (
               <a
                 key={service.id}
                 href="#contact"
+                onMouseEnter={() => activateHoverImage(service.id)}
+                onFocus={() => activateHoverImage(service.id)}
                 onClick={() => onSelectService(service.id)}
                 className={`group relative overflow-hidden flex flex-col justify-between p-5 rounded-xl border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6] ${
                   isOther
@@ -108,18 +124,32 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 {showHoverImage && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+                    className="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 bg-[#0B1730]"
                   >
-                    <img
-                      src={service.imageSrc}
-                      alt={service.imageAlt || service.title}
-                      referrerPolicy="no-referrer"
-                      loading="eager"
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [service.id]: true }))
-                      }
-                      className="w-full h-full object-cover transition-transform duration-300 scale-105 group-hover:scale-100 group-focus-visible:scale-100"
-                    />
+                    {shouldMountHoverImg && (
+                      <picture>
+                        {variants && (
+                          <source
+                            type="image/webp"
+                            srcSet={variants.srcSet}
+                            sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 92vw"
+                          />
+                        )}
+                        <img
+                          src={variants?.webp480 ?? service.imageSrc}
+                          alt=""
+                          width={480}
+                          height={358}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [service.id]: true }))
+                          }
+                          className="w-full h-full object-cover transition-transform duration-300 scale-105 group-hover:scale-100 group-focus-visible:scale-100"
+                        />
+                      </picture>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B1730]/95 via-[#0B1730]/45 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5 flex flex-col justify-end">
                       <span className="font-display text-base font-semibold leading-snug text-white">

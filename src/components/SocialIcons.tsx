@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
 import type { ActiveSocialLink, SocialPlatformKey } from '../utils/plumbingSite';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 interface SocialIconsProps {
   links: ActiveSocialLink[];
@@ -138,6 +139,11 @@ export const SocialIcons: React.FC<SocialIconsProps> = ({
           rel="noopener noreferrer"
           aria-label={item.label}
           title={item.label}
+          onClick={() => {
+            if (item.key === 'whatsapp') {
+              trackWhatsAppClick('social_icons');
+            }
+          }}
           className={buttonClasses}
         >
           {renderPlatformIcon(item.key)}
