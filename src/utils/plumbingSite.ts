@@ -335,8 +335,10 @@ export function buildPlumberJsonLd(config: SiteConfig): Record<string, unknown> 
     })),
   ];
 
-  const enabledServices = getEnabledServices(config);
-  const offerCatalogItems = enabledServices.map((service) => ({
+  const catalogServices = getEnabledServices(config).filter(
+    (service) => service.id !== 'other-plumbing-work'
+  );
+  const offerCatalogItems = catalogServices.map((service) => ({
     '@type': 'Offer',
     itemOffered: {
       '@type': 'Service',

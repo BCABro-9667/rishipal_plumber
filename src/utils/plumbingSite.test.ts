@@ -133,19 +133,47 @@ test('My Works filter categories and filtering work accurately', () => {
   const categories = getWorkFilterCategories(works);
   assert.equal(categories[0].id, 'all');
   assert.equal(categories[0].label, 'All Works');
-  assert.equal(categories.length, 7);
+  assert.equal(categories[1].id, 'borewell-hand-pump');
+  assert.equal(categories[1].label, 'Borewell & Hand Pump');
+  assert.equal(categories.length, 8);
 
-  assert.equal(filterWorksByCategory(works, 'all').length, 6);
+  assert.equal(filterWorksByCategory(works, 'all').length, 7);
+  const filteredBorewell = filterWorksByCategory(works, 'borewell-hand-pump');
+  assert.equal(filteredBorewell.length, 1);
+  assert.equal(filteredBorewell[0].id, 'work-borewell-handpump');
   const filteredTap = filterWorksByCategory(works, 'leaking-tap-mixer');
   assert.equal(filteredTap.length, 1);
   assert.equal(filteredTap[0].id, 'work-kitchen-mixer');
 });
 
 test('getEnabledServices, getFeaturedServicesRow, and getConfirmedLocalities reflect owner configuration', () => {
-  assert.equal(getEnabledServices(siteConfig).length, 8);
+  const enabledServices = getEnabledServices(siteConfig);
+  assert.equal(enabledServices.length, 9);
+  assert.equal(enabledServices[0].id, 'borewell-hand-pump');
+  assert.equal(enabledServices[enabledServices.length - 1].id, 'other-plumbing-work');
+  assert.equal(enabledServices[enabledServices.length - 1].title, 'Other');
+
   const featuredRow = getFeaturedServicesRow(siteConfig);
   assert.equal(featuredRow.length, 8);
-  assert.equal(featuredRow[featuredRow.length - 1].id, 'other-plumbing-work');
+  assert.deepEqual(
+    featuredRow.map((s) => s.id),
+    [
+      'borewell-hand-pump',
+      'leaking-tap-mixer',
+      'pipe-leakage',
+      'bathroom-fittings',
+      'toilet-flush-cistern',
+      'kitchen-sink-drain',
+      'water-tank-motor',
+      'geyser-hot-water',
+    ]
+  );
+  assert.equal(featuredRow[0].title, 'Borewell & Hand Pump Installation');
+  assert.equal(featuredRow[0].ctaLabel, 'Enquire for installation');
+  assert.equal(
+    featuredRow.some((service) => service.id === 'other-plumbing-work'),
+    false
+  );
   assert.equal(
     featuredRow.every((service) => Boolean(service.imageSrc && service.imageSrc.trim().length > 0)),
     true
@@ -156,12 +184,27 @@ test('getEnabledServices, getFeaturedServicesRow, and getConfirmedLocalities ref
   customConfig.services[0].enabled = false;
   customConfig.localities.confirmed = ['Civil Lines', ' ', 'Rajendra Nagar'];
 
-  assert.equal(getEnabledServices(customConfig).length, 7);
+  assert.equal(getEnabledServices(customConfig).length, 8);
   assert.equal(getFeaturedServicesRow(customConfig).length, 7);
   assert.deepEqual(getConfirmedLocalities(customConfig), [
     'Civil Lines',
     'Rajendra Nagar',
   ]);
+});
+
+test('buildWhatsAppUrl supports Borewell & Hand Pump Installation and Other dropdown options', () => {
+  const borewellUrl = buildWhatsAppUrl(siteConfig, {
+    serviceTitle: 'Borewell & Hand Pump Installation',
+    locality: 'Mahanagar',
+    description: 'New submersible motor and hand pump fitting needed',
+    name: 'Vikas',
+  });
+  assert.ok(borewellUrl);
+  assert.ok(
+    decodeURIComponent(borewellUrl.split('?text=')[1]).includes(
+      'Borewell & Hand Pump Installation'
+    )
+  );
 });
 
 test('buildPlumberJsonLd outputs Schema.org @graph with WebSite, Plumber, OfferCatalog, FAQPage and omits unconfirmed fields', () => {
@@ -186,8 +229,18 @@ test('buildPlumberJsonLd outputs Schema.org @graph with WebSite, Plumber, OfferC
   // Placeholder root social URLs should NOT be emitted in JSON-LD sameAs
   assert.equal('sameAs' in plumber, false);
 
-  const catalog = plumber.hasOfferCatalog as { itemListElement: unknown[] };
+  const catalog = plumber.hasOfferCatalog as {
+    itemListElement: Array<{ itemOffered: { name: string } }>;
+  };
   assert.equal(catalog.itemListElement.length, 8);
+  assert.equal(
+    catalog.itemListElement[0].itemOffered.name,
+    'Borewell & Hand Pump Installation'
+  );
+  assert.equal(
+    catalog.itemListElement.some((item) => item.itemOffered.name === 'Other'),
+    false
+  );
   const faqEntities = faqPage.mainEntity as unknown[];
   assert.equal(faqEntities.length, siteConfig.faqs.length);
 

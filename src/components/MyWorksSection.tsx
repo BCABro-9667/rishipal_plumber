@@ -78,7 +78,7 @@ export const MyWorksSection: React.FC<MyWorksSectionProps> = ({
             My Works
           </h2>
           <p className="mt-2.5 text-base text-[#334766] leading-relaxed">
-            Completed tap, pipe, bathroom fitting, and overhead tank repairs in Bareilly — filter by service and tap any photo to view full details.
+            Completed borewell &amp; hand pump, tap, pipe, bathroom fitting, and overhead tank work in Bareilly — filter by service and tap any photo to view full details.
           </p>
         </div>
 

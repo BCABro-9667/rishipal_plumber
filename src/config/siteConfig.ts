@@ -1,4 +1,5 @@
 export type ServiceIconKey =
+  | 'borewell-pump'
   | 'tap-leak'
   | 'pipe-leak'
   | 'bathroom-fitting'
@@ -14,6 +15,8 @@ export interface PlumbingServiceItem {
   title: string;
   shortLabel: string;
   description: string;
+  /** Optional custom CTA text for the service card (defaults to 'Enquire for this repair'). */
+  ctaLabel?: string;
   icon: ServiceIconKey;
   /** Toggle to false before publishing if the owner does not offer this work. */
   enabled: boolean;
@@ -137,7 +140,7 @@ export const siteConfig: SiteConfig = {
   seo: {
     title: 'Plumber in Bareilly | Rishipal Kashyap',
     description:
-      'Need a plumber in Bareilly? Contact Rishipal Kashyap for tap leaks, pipe repairs, bathroom fittings, and sink blockages. Call +91 81717 63253 or WhatsApp.',
+      'Need a plumber in Bareilly? Rishipal Kashyap handles borewell & hand pump installation, tap leaks, pipe repairs, and bathroom fittings. Call +91 81717 63253.',
     ogLocale: 'en_IN',
   },
   business: {
@@ -171,9 +174,22 @@ export const siteConfig: SiteConfig = {
       alt: 'Plumber repairing a sink pipe connection with a wrench and toolbox',
       caption: 'Doorstep plumbing repairs, sink drain fixes and pipe installations in Bareilly',
     },
-    ownerPortraitUrl: '/assets/aistudio/Restored_man_in_a_light_blue_shirt_97c6c16f.png',
+    ownerPortraitUrl: '/assets/aistudio/Centered_front-facing_portrait_in_blue_shirt_b5e19f54.png',
     ownerPortraitAlt: 'Rishipal Kashyap, local plumber in Bareilly',
     completedWorkGallery: [
+      {
+        id: 'work-borewell-handpump',
+        serviceId: 'borewell-hand-pump',
+        categoryLabel: 'Borewell & Hand Pump',
+        src: '/src/assets/images/work_borewell_handpump_1797062900859.jpg',
+        alt: 'Cast-iron hand pump and CPVC borewell submersible pipeline with brass valve fitted in a Bareilly courtyard',
+        title: 'Borewell Pipeline & Hand Pump Installation',
+        locality: 'Mahanagar, Bareilly',
+        workSummary:
+          'Fitted a new residential cast-iron hand pump beside the submersible borewell outlet pipe with brass non-return valve and dual shut-off valves into the home line.',
+        partsUsed: 'Cast-iron hand pump assembly, CPVC borewell riser pipe, brass check valve, ball valves',
+        outcome: 'Reliable water flow across both the hand pump and domestic supply line with clean, leak-free joints.',
+      },
       {
         id: 'work-kitchen-mixer',
         serviceId: 'leaking-tap-mixer',
@@ -259,6 +275,21 @@ export const siteConfig: SiteConfig = {
     pendingMessage: 'Share your locality in Bareilly to check visit availability.',
   },
   services: [
+    {
+      id: 'borewell-hand-pump',
+      slug: 'borewell-and-hand-pump-installation',
+      title: 'Borewell & Hand Pump Installation',
+      shortLabel: 'Borewell & Hand Pump',
+      description:
+        'Water boring, hand pump installation, submersible motor fitting and pipeline connections for homes and businesses in Bareilly.',
+      ctaLabel: 'Enquire for installation',
+      icon: 'borewell-pump',
+      enabled: true,
+      featuredInRow: true,
+      imageSrc: '/src/assets/images/work_borewell_handpump_1797062900859.jpg',
+      imageAlt:
+        'Cast-iron hand pump and CPVC borewell submersible pipeline assembly installed in Bareilly',
+    },
     {
       id: 'leaking-tap-mixer',
       slug: 'leaking-tap-and-mixer-repair',
@@ -353,15 +384,13 @@ export const siteConfig: SiteConfig = {
     {
       id: 'other-plumbing-work',
       slug: 'other-plumbing-work',
-      title: 'More / Other plumbing work',
-      shortLabel: 'More / Other',
+      title: 'Other',
+      shortLabel: 'Other',
       description:
         'Any other tap, pipe, washbasin, drainage, or fitting issue not listed here — tell Rishipal what needs fixing.',
       icon: 'more-other',
       enabled: true,
-      featuredInRow: true,
-      imageSrc: '/src/assets/images/other_plumbing_repair_kit_1796971279048.jpg',
-      imageAlt: 'Plumber toolkit with chrome taps, CPVC elbows, ball valve, PTFE tape, and wrench',
+      featuredInRow: false,
     },
   ],
   reviews: [

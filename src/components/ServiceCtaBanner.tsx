@@ -62,7 +62,7 @@ export const ServiceCtaBanner: React.FC = () => {
             </h2>
 
             <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#2C3E5D]">
-              Need plumbing repair at home? Speak directly with Rishipal Kashyap for wall mixer fitting, pipe leakage repair, cistern servicing, and sink drain work across Bareilly.
+              Need plumbing installation or repair at home? Speak directly with Rishipal Kashyap for borewell &amp; hand pump fitting, wall mixers, pipe leakage repair, and cistern work across Bareilly.
             </p>
 
             <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">

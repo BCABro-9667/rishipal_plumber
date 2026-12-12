@@ -32,7 +32,7 @@ export const AboutSection: React.FC = () => {
                     decoding="async"
                     referrerPolicy="no-referrer"
                     onError={() => setPortraitFailed(true)}
-                    className="w-full max-h-[430px] pt-5 px-4 object-contain object-bottom block mx-auto"
+                    className="w-full h-auto pt-4 object-contain object-bottom block mx-auto"
                   />
                 </picture>
               ) : (
@@ -63,7 +63,7 @@ export const AboutSection: React.FC = () => {
               lang="hi"
               className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#334766] font-devanagari"
             >
-              बरेली में नल की मरम्मत, पाइप लीकेज, टॉयलेट फ्लश या बाथरूम फिटिंग के लिए आप हिंदी या इंग्लिश में कॉल या WhatsApp पर अपनी समस्या बता सकते हैं।
+              बरेली में बोरवेल व हैंडपंप फिटिंग, सबमर्सिबल मोटर कनेक्शन, नल की मरम्मत, पाइप लीकेज या बाथरूम फिटिंग के लिए आप हिंदी या इंग्लिश में कॉल या WhatsApp पर अपनी समस्या बता सकते हैं।
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

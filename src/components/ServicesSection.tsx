@@ -21,6 +21,27 @@ interface ServicesSectionProps {
 function renderServiceIcon(icon: ServiceIconKey): React.ReactNode {
   const iconClass = 'w-5 h-5 text-[#1D54A6] shrink-0';
   switch (icon) {
+    case 'borewell-pump':
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={iconClass}
+          aria-hidden="true"
+        >
+          <path d="M9 21h6" />
+          <path d="M12 21V7" />
+          <path d="M12 11H7.5a1.5 1.5 0 0 0-1.5 1.5v1" />
+          <path d="M10 7h4" />
+          <path d="M12 7l6-3" />
+          <path d="M18 4l1.5 5" />
+          <path d="M6 17.5a1.5 1.5 0 0 0 3 0c0-1-1.5-2.5-1.5-2.5S6 16.5 6 17.5Z" />
+        </svg>
+      );
     case 'tap-leak':
       return <Droplets className={iconClass} aria-hidden="true" />;
     case 'pipe-leak':
@@ -63,13 +84,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             What do you need fixed?
           </h2>
           <p className="mt-2.5 text-base text-[#334766] leading-relaxed">
-            Tap repair, pipe leakage, bathroom fitting, cistern, tank, and geyser work in Bareilly — select your issue to pre-fill the enquiry form below.
+            Borewell and hand pump installation, submersible motor fitting, tap repair, pipe leakage, bathroom fitting, cistern, tank, and geyser work in Bareilly — select your service to pre-fill the enquiry form below.
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {services.map((service) => {
-            const isOther = service.id === 'other-plumbing-work';
+            const ctaLabel = service.ctaLabel ?? 'Enquire for this repair';
             const showHoverImage = Boolean(service.imageSrc && !failedImages[service.id]);
             const shouldMountHoverImg = Boolean(
               showHoverImage && activatedHoverImages[service.id]
@@ -83,11 +104,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 onMouseEnter={() => activateHoverImage(service.id)}
                 onFocus={() => activateHoverImage(service.id)}
                 onClick={() => onSelectService(service.id)}
-                className={`group relative overflow-hidden flex flex-col justify-between p-5 rounded-xl border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6] ${
-                  isOther
-                    ? 'border-dashed border-[#B7C7E2] bg-[#F6F8FC] hover:border-solid hover:border-[#1D54A6]'
-                    : 'border-[#E3DFD7] bg-white hover:border-[#1D54A6]'
-                }`}
+                className="group relative overflow-hidden flex flex-col justify-between p-5 rounded-xl border border-[#E3DFD7] bg-white hover:border-[#1D54A6] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D54A6]"
               >
                 <div
                   className={`relative z-10 flex flex-col justify-between h-full transition-opacity duration-200 ${
@@ -97,11 +114,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   }`}
                 >
                   <div>
-                    <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center mb-3.5 ${
-                        isOther ? 'bg-white border border-[#DCE5F2]' : 'bg-[#F2F5FA]'
-                      }`}
-                    >
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3.5 bg-[#F2F5FA]">
                       {renderServiceIcon(service.icon)}
                     </div>
                     <h3 className="font-display text-base font-semibold leading-snug text-[#0F1F3D] group-hover:text-[#1D54A6] transition-colors">
@@ -113,7 +126,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   </div>
 
                   <span className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D54A6]">
-                    <span>{isOther ? 'Describe other issue' : 'Enquire for this repair'}</span>
+                    <span>{ctaLabel}</span>
                     <ArrowRight
                       className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
@@ -156,7 +169,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                         {service.title}
                       </span>
                       <span className="mt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#DCE8FA]">
-                        <span>{isOther ? 'Describe other issue' : 'Enquire for this repair'}</span>
+                        <span>{ctaLabel}</span>
                         <ArrowRight
                           className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"
