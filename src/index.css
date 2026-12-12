@@ -37,3 +37,27 @@
     }
   }
 }
+
+@keyframes call-btn-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 8px 22px -4px rgba(29, 84, 166, 0.45);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px -2px rgba(29, 84, 166, 0.25);
+  }
+}
+
+.animate-call-blink {
+  animation: call-btn-blink 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-call-blink {
+    animation: none;
+  }
+}

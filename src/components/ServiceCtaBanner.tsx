@@ -17,7 +17,7 @@ export const ServiceCtaBanner: React.FC = () => {
       className="py-10 sm:py-12 border-b border-[#E6E2D8] bg-[#FAF9F6]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-2xl border border-[#E3DFD7] bg-[#FBF2E6] md:min-h-[340px] lg:min-h-[410px] flex flex-col justify-center">
+        <div className="relative overflow-hidden rounded-2xl border border-[#E3DFD7] bg-[#FBECDE] md:min-h-[340px] lg:min-h-[410px] flex flex-col justify-center">
           {/* Desktop / tablet full banner artwork aligned right so left wall space holds SEO copy & CTAs */}
           {!imageFailed && (
             <>
@@ -46,13 +46,13 @@ export const ServiceCtaBanner: React.FC = () => {
               </picture>
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute inset-y-0 left-0 md:w-[56%] lg:w-[50%] bg-gradient-to-r from-[#FBF2E6] via-[#FBF2E6]/95 to-transparent pointer-events-none"
+                className="hidden md:block absolute inset-y-0 left-0 md:w-[56%] lg:w-[50%] bg-gradient-to-r from-[#FBECDE] via-[#FBECDE]/95 to-transparent pointer-events-none"
               />
             </>
           )}
 
           {/* Left-side SEO copy and conversion CTAs */}
-          <div className="relative z-10 w-full md:max-w-[50%] lg:max-w-[45%] p-6 sm:p-8 lg:p-10">
+          <div className="relative z-10 w-full md:max-w-[50%] lg:max-w-[45%] px-6 pt-6 pb-4 sm:p-8 lg:p-10">
             <p className="text-xs sm:text-sm font-semibold text-[#1D54A6] mb-2">
               Direct Plumber Visit · {siteConfig.business.serviceAreaLabel}
             </p>
@@ -87,9 +87,13 @@ export const ServiceCtaBanner: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile clean stacked banner below text so artwork never collides with text */}
+          {/* Mobile stacked banner blended seamlessly into top text area with no hard seam */}
           {!imageFailed ? (
-            <div className="md:hidden border-t border-[#E8DEC9]">
+            <div className="md:hidden relative">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-6 z-10 bg-gradient-to-b from-[#FBECDE] via-[#FBECDE]/45 to-transparent"
+              />
               <picture>
                 <source
                   media="(min-width: 768px)"
@@ -110,12 +114,12 @@ export const ServiceCtaBanner: React.FC = () => {
                   loading="lazy"
                   decoding="async"
                   onError={() => setImageFailed(true)}
-                  className="w-full h-auto block object-cover object-right"
+                  className="w-full h-[220px] sm:h-[260px] block object-cover object-[76%_top]"
                 />
               </picture>
             </div>
           ) : (
-            <div className="md:hidden p-6 flex items-center gap-3 border-t border-[#E8DEC9] text-[#334766]">
+            <div className="md:hidden p-6 flex items-center gap-3 text-[#334766]">
               <Wrench className="w-6 h-6 text-[#1D54A6] shrink-0" aria-hidden="true" />
               <span className="text-sm font-medium">{BANNER_ALT}</span>
             </div>
